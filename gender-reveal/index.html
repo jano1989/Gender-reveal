@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Reveal! Boy or Girl?</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful display) & Poppins (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-boy-1: #e0f2fe;
+      --bg-boy-2: #bae6fd;
+      --bg-girl-1: #fce7f3;
+      --bg-girl-2: #fbcfe8;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f5f3ff 50%, #fce7f3 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+      transition: background 1s ease;
+    }
+
+    body.revealed-boy {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #fef9c3 100%);
+      background-size: 200% 200%;
+    }
+
+    body.revealed-girl {
+      background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #fef9c3 100%);
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Floating decorative icons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .float-delay {
+      animation: floatSlow 7s ease-in-out infinite;
+      animation-delay: 1.5s;
+    }
+
+    /* Moving Cartoon Background Animations */
+    @keyframes driftRight {
+      0% { transform: translateX(-180px); }
+      100% { transform: translateX(calc(100vw + 180px)); }
+    }
+
+    @keyframes driftLeft {
+      0% { transform: translateX(calc(100vw + 180px)); }
+      100% { transform: translateX(-180px); }
+    }
+
+    @keyframes floatUpCartoon {
+      0% {
+        transform: translateY(calc(100vh + 120px)) rotate(-8deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.72; }
+      50% { transform: translateY(45vh) rotate(8deg); }
+      90% { opacity: 0.72; }
+      100% {
+        transform: translateY(-140px) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+
+    .cartoon-cloud-right-1 {
+      animation: driftRight 34s linear infinite;
+    }
+    .cartoon-cloud-right-2 {
+      animation: driftRight 46s linear infinite;
+      animation-delay: -18s;
+    }
+    .cartoon-cloud-left-1 {
+      animation: driftLeft 38s linear infinite;
+      animation-delay: -12s;
+    }
+
+    .cartoon-float-up-1 { animation: floatUpCartoon 18s ease-in-out infinite; animation-delay: 0s; }
+    .cartoon-float-up-2 { animation: floatUpCartoon 22s ease-in-out infinite; animation-delay: -5s; }
+    .cartoon-float-up-3 { animation: floatUpCartoon 20s ease-in-out infinite; animation-delay: -10s; }
+    .cartoon-float-up-4 { animation: floatUpCartoon 25s ease-in-out infinite; animation-delay: -14s; }
+    .cartoon-float-up-5 { animation: floatUpCartoon 19s ease-in-out infinite; animation-delay: -7s; }
+    .cartoon-float-up-6 { animation: floatUpCartoon 24s ease-in-out infinite; animation-delay: -3s; }
+    .cartoon-float-up-7 { animation: floatUpCartoon 21s ease-in-out infinite; animation-delay: -16s; }
+    .cartoon-float-up-8 { animation: floatUpCartoon 23s ease-in-out infinite; animation-delay: -11s; }
+
+    /* Button tactile bounce */
+    .team-btn {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .team-btn:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .team-btn:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    /* Countdown pulse animation */
+    @keyframes countdownPop {
+      0% { transform: scale(0.3); opacity: 0; }
+      40% { transform: scale(1.18); opacity: 1; }
+      70% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .countdown-animate {
+      animation: countdownPop 0.95s ease-in-out forwards;
+    }
+
+    /* Reveal text bounce-in */
+    @keyframes revealBounce {
+      0% { transform: scale(0.2) translateY(40px); opacity: 0; }
+      55% { transform: scale(1.08) translateY(-10px); opacity: 1; }
+      75% { transform: scale(0.96) translateY(4px); }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .reveal-animate {
+      animation: revealBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Validation shake animation */
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .input-shake {
+      animation: shakeInput 0.35s ease-in-out;
+    }
+
+    /* Fade transitions for screens */
+    .screen {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .screen.hidden-screen {
+      display: none !important;
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen relative">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Hidden Preloaded Background Audio (controlled by top-right Mute button) -->
+  <audio id="bg-audio" loop preload="auto" class="hidden"></audio>
+
+  <!-- Moving Cartoon Background Layer -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Drifting Cartoon Clouds -->
+    <div class="absolute top-[8%] left-0 cartoon-cloud-right-1 opacity-75">
+      <svg class="w-36 sm:w-44 h-auto drop-shadow-sm" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 72H142C159.673 72 174 58.569 174 42C174 26.863 162.083 14.337 146.63 12.28C141.158 5.016 132.164 0.25 122 0.25C108.532 0.25 97.108 8.765 93.153 20.53C89.268 18.282 84.739 17 79.9 17C64.491 17 52 28.864 52 43.5C52 44.336 52.041 45.162 52.121 45.978C48.554 44.084 44.415 43 40 43C25.641 43 14 53.745 14 67C14 69.812 25.641 72 40 72Z" fill="#FFFFFF"/>
+        <circle cx="72" cy="48" r="3" fill="#64748B"/>
+        <circle cx="102" cy="48" r="3" fill="#64748B"/>
+        <path d="M81 54C84 58 90 58 93 54" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="64" cy="54" r="4" fill="#FBCFE8" opacity="0.8"/>
+        <circle cx="110" cy="54" r="4" fill="#FBCFE8" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div class="absolute top-[28%] left-0 cartoon-cloud-left-1 opacity-65">
+      <svg class="w-32 sm:w-40 h-auto drop-shadow-sm" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M38 70H142C158.569 70 172 57.464 172 42C172 27.641 160.45 15.805 145.6 14.178C139.8 6.4 130.6 1.5 120 1.5C106.5 1.5 94.8 10.2 91 22.3C87.1 20 82.6 18.7 77.7 18.7C62.5 18.7 50 30.2 50 44.5C46 42.8 42.1 42 38 42C24.2 42 13 52.3 13 65C13 67.8 24.2 70 38 70Z" fill="#F8FAFC"/>
+        <circle cx="76" cy="46" r="3" fill="#64748B"/>
+        <circle cx="106" cy="46" r="3" fill="#64748B"/>
+        <path d="M85 52C88 56 94 56 97 52" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="absolute bottom-[18%] left-0 cartoon-cloud-right-2 opacity-60">
+      <svg class="w-40 sm:w-52 h-auto drop-shadow-sm" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 72H142C159.673 72 174 58.569 174 42C174 26.863 162.083 14.337 146.63 12.28C141.158 5.016 132.164 0.25 122 0.25C108.532 0.25 97.108 8.765 93.153 20.53C89.268 18.282 84.739 17 79.9 17C64.491 17 52 28.864 52 43.5C48.554 44.084 44.415 43 40 43C25.641 43 14 53.745 14 67C14 69.812 25.641 72 40 72Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <!-- Floating Cartoon Balloons, Teddy Bears, Stars & Baby Icons -->
+    <!-- Blue Cartoon Balloon -->
+    <div class="absolute left-[6%] bottom-0 cartoon-float-up-1">
+      <svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 76C38 92 44 102 39 118" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="40" cy="40" rx="28" ry="34" fill="#38BDF8"/>
+        <path d="M34 73L40 69L46 73L40 78L34 73Z" fill="#0284C7"/>
+        <ellipse cx="29" cy="26" rx="7" ry="12" transform="rotate(-22 29 26)" fill="#BAE6FD" opacity="0.7"/>
+        <circle cx="32" cy="42" r="2.6" fill="#0F172A"/>
+        <circle cx="48" cy="42" r="2.6" fill="#0F172A"/>
+        <path d="M36 48C38.5 51 41.5 51 44 48" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Pink Cartoon Balloon -->
+    <div class="absolute left-[84%] bottom-0 cartoon-float-up-2">
+      <svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 76C42 92 36 102 41 118" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="40" cy="40" rx="28" ry="34" fill="#F472B6"/>
+        <path d="M34 73L40 69L46 73L40 78L34 73Z" fill="#DB2777"/>
+        <ellipse cx="29" cy="26" rx="7" ry="12" transform="rotate(-22 29 26)" fill="#FCE7F3" opacity="0.75"/>
+        <circle cx="32" cy="42" r="2.6" fill="#0F172A"/>
+        <circle cx="48" cy="42" r="2.6" fill="#0F172A"/>
+        <path d="M36 48C38.5 51 41.5 51 44 48" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Cute Cartoon Teddy Bear -->
+    <div class="absolute left-[18%] bottom-0 cartoon-float-up-3">
+      <svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="13" fill="#D97706"/>
+        <circle cx="24" cy="24" r="7" fill="#FDE68A"/>
+        <circle cx="66" cy="24" r="13" fill="#D97706"/>
+        <circle cx="66" cy="24" r="7" fill="#FDE68A"/>
+        <circle cx="45" cy="46" r="29" fill="#F59E0B"/>
+        <ellipse cx="45" cy="54" rx="13" ry="10" fill="#FEF3C7"/>
+        <ellipse cx="45" cy="50" rx="5" ry="3.5" fill="#451A03"/>
+        <circle cx="34" cy="40" r="3.2" fill="#451A03"/>
+        <circle cx="56" cy="40" r="3.2" fill="#451A03"/>
+        <path d="M40 57C42.5 60 47.5 60 50 57" stroke="#451A03" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="28" cy="49" r="4" fill="#FDA4AF" opacity="0.7"/>
+        <circle cx="62" cy="49" r="4" fill="#FDA4AF" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Smiling Yellow Cartoon Star -->
+    <div class="absolute left-[72%] bottom-0 cartoon-float-up-4">
+      <svg class="w-14 sm:w-18 h-auto drop-shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 6L49.8 25.9L71.8 29.1L55.9 44.6L59.7 66.5L40 56.1L20.3 66.5L24.1 44.6L8.2 29.1L30.2 25.9L40 6Z" fill="#FACC15" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="33" cy="39" r="2.6" fill="#713F12"/>
+        <circle cx="47" cy="39" r="2.6" fill="#713F12"/>
+        <path d="M36 45C38 48 42 48 44 45" stroke="#713F12" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Pastel Purple Cartoon Heart Balloon -->
+    <div class="absolute left-[46%] bottom-0 cartoon-float-up-5">
+      <svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 80 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 68C38 84 43 96 40 108" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M40 68C40 68 12 49 12 29C12 18 20.5 11 29.5 11C34.8 11 38.4 13.8 40 17C41.6 13.8 45.2 11 50.5 11C59.5 11 68 18 68 29C68 49 40 68 40 68Z" fill="#C084FC"/>
+        <circle cx="26" cy="24" r="5" fill="#F3E8FF" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Cartoon Baby Bottle -->
+    <div class="absolute left-[32%] bottom-0 cartoon-float-up-6">
+      <svg class="w-12 sm:w-14 h-auto drop-shadow-md" viewBox="0 0 60 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 22C24 12 36 12 36 22V28H24V22Z" fill="#FDE68A"/>
+        <rect x="16" y="28" width="28" height="10" rx="5" fill="#38BDF8"/>
+        <rect x="14" y="38" width="32" height="52" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2.5"/>
+        <rect x="17" y="58" width="26" height="29" rx="7" fill="#FEF9C3"/>
+        <path d="M20 48H28M20 56H26M20 64H28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Cute Pink Baby Bib / Rattle Star -->
+    <div class="absolute left-[60%] bottom-0 cartoon-float-up-7">
+      <svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="24" fill="#FBCFE8" stroke="#F472B6" stroke-width="3"/>
+        <circle cx="32" cy="36" r="2.6" fill="#831843"/>
+        <circle cx="48" cy="36" r="2.6" fill="#831843"/>
+        <path d="M35 44C38 48 42 48 45 44" stroke="#831843" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M26 22L28 16L30 22L36 24L30 26L28 32L26 26L20 24L26 22Z" fill="#FACC15"/>
+      </svg>
+    </div>
+
+    <!-- Extra Blue Balloon on far right -->
+    <div class="absolute left-[91%] bottom-0 cartoon-float-up-8 hidden sm:block">
+      <svg class="w-14 h-auto drop-shadow-md" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 76C38 92 44 102 39 118" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="40" cy="40" rx="26" ry="32" fill="#7DD3FC"/>
+        <ellipse cx="29" cy="26" rx="6" ry="11" transform="rotate(-22 29 26)" fill="#E0F2FE" opacity="0.8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Gender-Specific Moving Toy Background Layer (shown on reveal) -->
+  <div id="gender-toys-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden" aria-hidden="true"></div>
+
+  <!-- Top Utility Controls (Sound Mute & Discreet Host Settings) -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button
+      id="mute-btn"
+      type="button"
+      title="Toggle Sound"
+      aria-label="Toggle Sound"
+      class="bg-white/70 hover:bg-white text-slate-600 p-2.5 rounded-full shadow-sm backdrop-blur-md transition active:scale-95 border border-white/80"
+    >
+      <!-- Volume On Icon -->
+      <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+      </svg>
+      <!-- Volume Off Icon -->
+      <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
+      </svg>
+    </button>
+
+    <button
+      id="settings-btn"
+      type="button"
+      title="Host Settings"
+      aria-label="Host Settings"
+      class="bg-white/60 hover:bg-white text-slate-500 hover:text-slate-700 px-3 py-2 rounded-full shadow-sm backdrop-blur-md transition active:scale-95 border border-white/80 flex items-center gap-1.5 text-xs font-medium"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span class="hidden sm:inline">Host</span>
+    </button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 w-full max-w-2xl px-5 py-8 flex flex-col items-center justify-center text-center">
+
+    <!-- ==================== 0. WELCOME / INVITE SCREEN ==================== -->
+    <section id="screen-welcome" class="screen w-full">
+      <div class="bg-white/80 backdrop-blur-xl border border-white rounded-3xl shadow-xl p-8 sm:p-12">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100/90 text-amber-700 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-5 shadow-sm">
+          💌 You're Invited!
+        </span>
+
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-800 leading-tight mb-3">
+          Baby Gender Reveal
+        </h1>
+
+        <p class="text-slate-500 text-sm sm:text-base font-medium mb-5">
+          Join us as we celebrate the upcoming arrival of our little bundle of joy!
+        </p>
+
+        <!-- Parents Names Card -->
+        <div class="my-6 py-5 px-6 rounded-2xl bg-gradient-to-r from-sky-50 via-purple-50 to-pink-50 border border-white shadow-inner">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+            Hosted by Parents-to-Be
+          </div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">
+            <span class="text-pink-500">Trixy Jane Roz</span>
+            <span class="text-slate-400 mx-2">&amp;</span>
+            <span class="text-sky-600">John Vincent Años</span>
+          </div>
+        </div>
+
+        <p class="text-slate-600 text-sm sm:text-base mb-8 max-w-md mx-auto">
+          Is it a <span class="font-bold text-sky-600">Boy 💙</span> or a <span class="font-bold text-pink-500">Girl 💖</span>? Cast your vote and let's find out together!
+        </p>
+
+        <button
+          type="button"
+          onclick="goToVoteScreen()"
+          class="team-btn inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 text-white font-display text-xl font-bold shadow-lg cursor-pointer"
+        >
+          <span>Join the Reveal</span>
+          <span>🎉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 1. VOTING SCREEN ==================== -->
+    <section id="screen-vote" class="screen hidden-screen w-full">
+      <div class="bg-white/80 backdrop-blur-xl border border-white rounded-3xl shadow-xl p-6 sm:p-10">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 shadow-sm">
+          ✨ Cast Your Guess
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
+          Boy or Girl?
+        </h2>
+        <!-- Required Guest Name Input -->
+        <div class="max-w-xs mx-auto mb-6">
+          <input
+            type="text"
+            id="guest-name-input"
+            placeholder="Your Name (e.g., Tita Maria) *"
+            maxlength="30"
+            required
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200/80 bg-white/90 text-center text-slate-700 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition"
+          />
+          <p id="name-error-msg" class="text-xs font-semibold text-rose-500 mt-1.5 hidden">
+            Please enter your name before voting!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <button
+            type="button"
+            onclick="startRevealSequence('BOY')"
+            class="team-btn w-full py-6 px-4 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-200 border-2 border-sky-200 cursor-pointer flex flex-col items-center justify-center gap-2"
+          >
+            <span class="text-4xl">💙</span>
+            <span class="font-display text-2xl font-bold tracking-wide">Team Boy</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="startRevealSequence('GIRL')"
+            class="team-btn w-full py-6 px-4 rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white shadow-lg shadow-pink-200 border-2 border-pink-200 cursor-pointer flex flex-col items-center justify-center gap-2"
+          >
+            <span class="text-4xl">💖</span>
+            <span class="font-display text-2xl font-bold tracking-wide">Team Girl</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SYNCHRONIZED PH TIME WAITING SCREEN ==================== -->
+    <section id="screen-wait" class="screen hidden-screen w-full">
+      <div class="bg-white/80 backdrop-blur-xl border border-white rounded-3xl shadow-xl p-6 sm:p-10">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 shadow-sm">
+          ⏰ Synchronized Reveal Lock
+        </span>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
+          Vote Locked In!
+        </h2>
+
+        <p id="wait-vote-label" class="text-slate-600 text-base sm:text-lg mb-6">
+          You voted for <span class="font-bold text-sky-600">Team Boy 💙</span>
+        </p>
+
+        <!-- Scheduled Date & Time Label -->
+        <div class="inline-block px-4 py-2 rounded-2xl bg-slate-100/90 border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium mb-6">
+          <div class="text-slate-500 text-[11px] uppercase tracking-wider font-semibold mb-0.5">
+            Revealing Together At (Philippine Time / UTC+8)
+          </div>
+          <div id="wait-target-display" class="font-bold text-slate-800 text-sm sm:text-base">
+            --
+          </div>
+        </div>
+
+        <!-- Live D : H : M : S Countdown Grid -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-6">
+          <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border border-slate-100">
+            <div id="cd-days" class="font-display text-2xl sm:text-4xl font-bold text-slate-800 tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Days</div>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border border-slate-100">
+            <div id="cd-hours" class="font-display text-2xl sm:text-4xl font-bold text-slate-800 tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Hours</div>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border border-slate-100">
+            <div id="cd-minutes" class="font-display text-2xl sm:text-4xl font-bold text-slate-800 tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Mins</div>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3 sm:p-4 shadow-md border border-slate-100">
+            <div id="cd-seconds" class="font-display text-2xl sm:text-4xl font-bold text-indigo-600 tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Secs</div>
+          </div>
+        </div>
+
+        <p id="wait-current-ph" class="text-xs text-slate-400 font-medium mb-6">
+          Current PH Time: --
+        </p>
+
+        <!-- Team Boy vs Team Girl Live Voters Board -->
+        <div class="mb-6 pt-5 border-t border-slate-200/70">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+            Who Voted? (<span id="total-votes-count">0</span> total)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <!-- Team Boy Voters -->
+            <div class="bg-sky-50/90 border border-sky-200/70 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-sky-700 text-sm">💙 Team Boy</span>
+                <span id="boy-votes-count" class="px-2 py-0.5 rounded-full bg-sky-200/80 text-sky-800 text-xs font-bold">0</span>
+              </div>
+              <div id="boy-voters-list" class="flex flex-wrap gap-1.5 min-h-[28px]">
+                <span class="text-xs text-sky-400 italic">No votes yet</span>
+              </div>
+            </div>
+            <!-- Team Girl Voters -->
+            <div class="bg-pink-50/90 border border-pink-200/70 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-pink-700 text-sm">💖 Team Girl</span>
+                <span id="girl-votes-count" class="px-2 py-0.5 rounded-full bg-pink-200/80 text-pink-800 text-xs font-bold">0</span>
+              </div>
+              <div id="girl-voters-list" class="flex flex-wrap gap-1.5 min-h-[28px]">
+                <span class="text-xs text-pink-400 italic">No votes yet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="changeVote()"
+          class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 text-sm font-semibold transition active:scale-95 cursor-pointer"
+        >
+          ← Change My Vote
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. COUNTDOWN SCREEN ==================== -->
+    <section id="screen-countdown" class="screen hidden-screen w-full flex flex-col items-center justify-center min-h-[380px]">
+      <div id="guess-banner" class="mb-6 px-5 py-2.5 rounded-full bg-white/85 backdrop-blur-md shadow-md border border-white text-slate-700 font-semibold text-base sm:text-lg">
+        You guessed Team Boy! Get ready...
+      </div>
+
+      <div class="relative flex items-center justify-center w-48 h-48 sm:w-64 sm:h-64">
+        <div class="absolute inset-0 rounded-full bg-white/40 blur-2xl animate-pulse"></div>
+        <div id="countdown-number" class="font-display text-[8rem] sm:text-[11rem] font-bold leading-none text-slate-800 drop-shadow-lg">
+          30
+        </div>
+      </div>
+
+      <p class="mt-4 text-slate-600 font-medium tracking-wide uppercase text-sm animate-pulse">
+        Drumroll please...
+      </p>
+    </section>
+
+    <!-- ==================== 3.5. SUSPENSE QUESTION SCREEN ==================== -->
+    <section id="screen-suspense" class="screen hidden-screen w-full flex flex-col items-center justify-center min-h-[340px]">
+      <div class="bg-white/85 backdrop-blur-xl border-4 border-white rounded-3xl shadow-2xl px-8 py-12 sm:px-14 sm:py-16 w-full max-w-xl">
+        <div id="suspense-boy" class="font-display text-4xl sm:text-6xl font-bold text-sky-600 drop-shadow-sm transition-all duration-500">
+          Is it a Boy...
+        </div>
+        <div id="suspense-girl" class="font-display text-4xl sm:text-6xl font-bold text-pink-500 drop-shadow-sm mt-4 opacity-0 scale-90 transition-all duration-500">
+          ...or a Girl?
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. REVEAL SCREEN ==================== -->
+    <section id="screen-reveal" class="screen hidden-screen w-full">
+      <div id="reveal-card" class="bg-white/85 backdrop-blur-xl border-4 border-white rounded-3xl shadow-2xl p-8 sm:p-12 reveal-animate">
+        <div id="reveal-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4 shadow-sm">
+          🎉 The Wait Is Over! 🎉
+        </div>
+
+        <h2 id="reveal-headline" class="font-display text-5xl sm:text-7xl font-bold leading-tight mb-2 drop-shadow-sm">
+          It's a BOY!
+        </h2>
+
+        <p id="reveal-baby-name" class="font-display text-2xl sm:text-3xl font-semibold text-slate-700 mb-3 hidden"></p>
+
+        <p id="reveal-custom-message" class="text-slate-600 text-base sm:text-xl font-medium mb-6 max-w-md mx-auto">
+          We can't wait to meet our little bundle of joy!
+        </p>
+
+        <!-- Guest Guess Result Pill -->
+        <div id="guess-result" class="inline-block px-5 py-3 rounded-2xl text-sm sm:text-base font-semibold mb-8 shadow-sm">
+          You guessed right! 🎉
+        </div>
+
+        <!-- Replay & Fire More Confetti Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="fireConfettiBurst()"
+            id="confetti-more-btn"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>🎊</span> More Confetti!
+          </button>
+
+          <button
+            type="button"
+            onclick="resetToVote()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>🔄</span> Replay
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== HOST SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-7 text-left relative animate-[revealBounce_0.3s_ease]">
+      <button
+        type="button"
+        id="close-settings-btn"
+        aria-label="Close Settings"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display text-2xl font-bold text-slate-800 mb-1">Host Settings</h3>
+      <p class="text-xs text-slate-500 mb-5">Configure the secret reveal &amp; synchronized PH Time lock.</p>
+
+      <!-- Secret Gender Selector -->
+      <div class="mb-4">
+        <label class="block text-sm font-semibold text-slate-700 mb-2">Revealed Gender</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            id="set-boy-btn"
+            onclick="setTargetGender('BOY')"
+            class="py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            💙 BOY
+          </button>
+          <button
+            type="button"
+            id="set-girl-btn"
+            onclick="setTargetGender('GIRL')"
+            class="py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            💖 GIRL
+          </button>
+        </div>
+      </div>
+
+      <!-- Baby Name -->
+      <div class="mb-4">
+        <label for="baby-name-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Baby Name (Optional)
+        </label>
+        <input
+          type="text"
+          id="baby-name-input"
+          placeholder="e.g., Baby Lucas"
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-slate-700 text-sm"
+        />
+      </div>
+
+      <!-- Family Message / Due Date -->
+      <div class="mb-4">
+        <label for="custom-message-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Family Message / Due Date
+        </label>
+        <textarea
+          id="custom-message-input"
+          rows="2"
+          placeholder="e.g., Arriving July 2027!"
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-slate-700 text-sm resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Synchronized PH Time Schedule Lock -->
+      <div class="mb-4 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="text-sm font-semibold text-slate-800">Scheduled PH Time Lock</div>
+            <div class="text-[11px] text-slate-500">Everyone reveals together (UTC+8)</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="schedule-toggle" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <div id="schedule-inputs" class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="schedule-date-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Date (PH)</label>
+            <input
+              type="date"
+              id="schedule-date-input"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 text-slate-700 text-xs"
+            />
+          </div>
+          <div>
+            <label for="schedule-time-input" class="block text-[11px] font-semibold text-slate-600 mb-1">Time (PH / UTC+8)</label>
+            <input
+              type="time"
+              id="schedule-time-input"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 text-slate-700 text-xs"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sound Mute Toggle -->
+      <div class="mb-4 flex items-center justify-between px-1">
+        <span class="text-sm font-semibold text-slate-700">Mute Sound Effects</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="settings-mute-toggle" class="sr-only peer" />
+          <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-700"></div>
+        </label>
+      </div>
+
+      <!-- Hosting Note -->
+      <div class="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-800 leading-relaxed">
+        <strong>Hosting Tip:</strong> Settings here save only in your browser for testing. When uploading this file for guests (Netlify, GitHub Pages, Vercel), edit the <code class="bg-amber-100 px-1 py-0.5 rounded font-mono">CONFIG</code> object at the top of the <code class="bg-amber-100 px-1 py-0.5 rounded font-mono">&lt;script&gt;</code> tag so everyone gets the exact same synchronized PH reveal time and gender.
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-2">
+        <button
+          type="button"
+          id="save-settings-btn"
+          class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold transition active:scale-95 cursor-pointer shadow-md"
+        >
+          Save &amp; Close
+        </button>
+        <button
+          type="button"
+          id="preview-reveal-btn"
+          class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm transition active:scale-95 cursor-pointer border border-indigo-200/70"
+        >
+          👀 Preview Reveal Now (Bypass Lock)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    //  HOST CONFIGURATION — EDIT THIS SECTION BEFORE UPLOADING FOR GUESTS!
+    // =========================================================================
+    const CONFIG = {
+      gender: 'BOY', // 'BOY' or 'GIRL'
+      babyName: '', // Optional, e.g., 'Baby Lucas'
+      message: "We can't wait to meet our little bundle of joy!",
+      scheduleEnabled: true, // true = lock reveal until revealTimePH (UTC+8)
+      // ISO 8601 format with Philippine Time offset (+08:00):
+      revealTimePH: '2026-12-21T20:00:00+08:00',
+      // Preloaded MP3 file: place baby-laugh.mp3 in the same folder as this HTML file
+      // (or paste any direct https://.../file.mp3 link here)
+      audioUrl: './baby-laugh.mp3',
+      // Preloaded drumroll MP3: place drumroll.mp3 in the same folder as this HTML file
+      drumrollUrl: './drumroll.mp3'
+    };
+    // =========================================================================
+
+    // ==================== STATE & STORAGE ====================
+    let config = {
+      targetGender: CONFIG.gender,
+      babyName: CONFIG.babyName,
+      customMessage: CONFIG.message,
+      scheduleEnabled: CONFIG.scheduleEnabled,
+      revealTimePH: CONFIG.revealTimePH,
+      muted: false
+    };
+
+    let currentGuess = null;
+    let currentVoterName = '';
+    let votesList = []; // { id, name, team }
+    let countdownTimer = null;
+    let phClockInterval = null;
+    let giggleLoopTimer = null;
+    let drumrollInterval = null;
+    let giggleStarted = false;
+    let usingDirectAudio = false;
+    let isCountdownActive = false;
+    let usingDirectDrumroll = false;
+    const drumrollAudio = CONFIG.drumrollUrl ? new Audio(CONFIG.drumrollUrl) : null;
+
+    if (drumrollAudio) {
+      drumrollAudio.loop = true;
+      drumrollAudio.preload = 'auto';
+      drumrollAudio.volume = 0.8;
+      drumrollAudio.load();
+      usingDirectDrumroll = true;
+
+      // Fall back to the built-in synthesized snare drumroll if drumroll.mp3 is missing
+      drumrollAudio.addEventListener('error', () => {
+        usingDirectDrumroll = false;
+      }, { once: true });
+    }
+
+    const bgAudio = document.getElementById('bg-audio');
+    const localAudioInput = document.getElementById('local-audio-input');
+    const bgPlayIcon = document.getElementById('bg-play-icon');
+    const audioStatusLabel = document.getElementById('audio-status-label');
+
+    // Initialize direct MP3 audio if CONFIG.audioUrl is provided
+    if (CONFIG.audioUrl && bgAudio) {
+      bgAudio.src = CONFIG.audioUrl;
+      bgAudio.volume = 0.6;
+      bgAudio.preload = 'auto';
+      bgAudio.load();
+      usingDirectAudio = true;
+
+      // Gracefully fall back to the built-in cute giggle if baby-laugh.mp3 isn't uploaded yet
+      bgAudio.addEventListener('error', () => {
+        usingDirectAudio = false;
+        if (!isCountdownActive && giggleStarted && !config.muted) {
+          startFallbackGiggleLoop();
+        }
+      }, { once: true });
+    }
+
+    if (localAudioInput && bgAudio) {
+      localAudioInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        bgAudio.src = objectUrl;
+        bgAudio.volume = 0.6;
+        usingDirectAudio = true;
+        stopFallbackGiggleLoop();
+        config.muted = false;
+        updateMuteIcon();
+        bgAudio.play().then(() => {
+          updateAudioPillUI(true);
+        }).catch(() => {
+          updateAudioPillUI(false);
+        });
+      });
+    }
+
+    function updateAudioPillUI(isPlaying) {
+      if (bgPlayIcon) bgPlayIcon.textContent = isPlaying ? '⏸' : '▶';
+      if (audioStatusLabel) {
+        audioStatusLabel.textContent = isPlaying ? 'Playing Baby Giggles' : 'Play Baby Giggles';
+      }
+    }
+
+    function stopFallbackGiggleLoop() {
+      if (giggleLoopTimer) {
+        clearInterval(giggleLoopTimer);
+        giggleLoopTimer = null;
+      }
+    }
+
+    function toggleBgAudio() {
+      if (usingDirectAudio && bgAudio && bgAudio.src) {
+        if (bgAudio.paused) {
+          config.muted = false;
+          updateMuteIcon();
+          bgAudio.play().then(() => updateAudioPillUI(true)).catch(() => startFallbackGiggleLoop());
+        } else {
+          bgAudio.pause();
+          updateAudioPillUI(false);
+        }
+        return;
+      }
+
+      if (giggleLoopTimer) {
+        stopFallbackGiggleLoop();
+        updateAudioPillUI(false);
+      } else {
+        config.muted = false;
+        updateMuteIcon();
+        startFallbackGiggleLoop();
+      }
+    }
+
+    function startFallbackGiggleLoop() {
+      if (giggleLoopTimer) return;
+      updateAudioPillUI(true);
+      playBabyGiggle();
+      giggleLoopTimer = setInterval(() => {
+        if (!config.muted) playBabyGiggle();
+      }, 4500);
+    }
+
+    // Load saved local test overrides if available
+    try {
+      const savedConfig = localStorage.getItem('genderRevealConfig');
+      if (savedConfig) {
+        config = { ...config, ...JSON.parse(savedConfig) };
+      }
+      const savedVote = localStorage.getItem('genderRevealVote');
+      if (savedVote === 'BOY' || savedVote === 'GIRL') {
+        currentGuess = savedVote;
+      }
+      const savedName = localStorage.getItem('genderRevealVoterName');
+      if (savedName) {
+        currentVoterName = savedName;
+      }
+      const savedVotesList = localStorage.getItem('genderRevealVotesList');
+      if (savedVotesList) {
+        votesList = JSON.parse(savedVotesList);
+      }
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+
+    // ==================== DOM ELEMENTS ====================
+    const screenWelcome = document.getElementById('screen-welcome');
+    const screenVote = document.getElementById('screen-vote');
+    const screenWait = document.getElementById('screen-wait');
+    const screenCountdown = document.getElementById('screen-countdown');
+    const screenSuspense = document.getElementById('screen-suspense');
+    const screenReveal = document.getElementById('screen-reveal');
+    const suspenseBoy = document.getElementById('suspense-boy');
+    const suspenseGirl = document.getElementById('suspense-girl');
+    const genderToysBg = document.getElementById('gender-toys-bg');
+    const guestNameInput = document.getElementById('guest-name-input');
+    const nameErrorMsg = document.getElementById('name-error-msg');
+
+    const waitVoteLabel = document.getElementById('wait-vote-label');
+    const waitTargetDisplay = document.getElementById('wait-target-display');
+    const waitCurrentPh = document.getElementById('wait-current-ph');
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMinutes = document.getElementById('cd-minutes');
+    const cdSeconds = document.getElementById('cd-seconds');
+    const totalVotesCount = document.getElementById('total-votes-count');
+    const boyVotesCount = document.getElementById('boy-votes-count');
+    const girlVotesCount = document.getElementById('girl-votes-count');
+    const boyVotersList = document.getElementById('boy-voters-list');
+    const girlVotersList = document.getElementById('girl-voters-list');
+    const guessBanner = document.getElementById('guess-banner');
+    const countdownNumber = document.getElementById('countdown-number');
+    const revealBadge = document.getElementById('reveal-badge');
+    const revealHeadline = document.getElementById('reveal-headline');
+    const revealBabyName = document.getElementById('reveal-baby-name');
+    const revealCustomMessage = document.getElementById('reveal-custom-message');
+    const guessResult = document.getElementById('guess-result');
+    const confettiMoreBtn = document.getElementById('confetti-more-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const iconSoundOn = document.getElementById('icon-sound-on');
+    const iconSoundOff = document.getElementById('icon-sound-off');
+    const settingsBtn = document.getElementById('settings-btn');
+    const settingsModal = document.getElementById('settings-modal');
+    const closeSettingsBtn = document.getElementById('close-settings-btn');
+    const saveSettingsBtn = document.getElementById('save-settings-btn');
+    const previewRevealBtn = document.getElementById('preview-reveal-btn');
+    const setBoyBtn = document.getElementById('set-boy-btn');
+    const setGirlBtn = document.getElementById('set-girl-btn');
+    const babyNameInput = document.getElementById('baby-name-input');
+    const customMessageInput = document.getElementById('custom-message-input');
+    const scheduleToggle = document.getElementById('schedule-toggle');
+    const scheduleInputs = document.getElementById('schedule-inputs');
+    const scheduleDateInput = document.getElementById('schedule-date-input');
+    const scheduleTimeInput = document.getElementById('schedule-time-input');
+    const settingsMuteToggle = document.getElementById('settings-mute-toggle');
+
+    // ==================== PHILIPPINE TIME (UTC+8) HELPERS ====================
+    function getTargetTimestamp() {
+      const ts = new Date(config.revealTimePH).getTime();
+      return isNaN(ts) ? Date.now() + 60000 : ts;
+    }
+
+    function isRevealLocked() {
+      if (!config.scheduleEnabled) return false;
+      return Date.now() < getTargetTimestamp();
+    }
+
+    function formatPHDateTime(timestamp) {
+      try {
+        return new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila',
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date(timestamp)) + ' PH';
+      } catch (e) {
+        return new Date(timestamp).toUTCString();
+      }
+    }
+
+    function formatPHClock(timestamp) {
+      try {
+        return new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).format(new Date(timestamp)) + ' PH (UTC+8)';
+      } catch (e) {
+        return new Date(timestamp).toLocaleTimeString();
+      }
+    }
+
+    function extractPHDateAndTimeInputs(isoString) {
+      const ts = new Date(isoString).getTime();
+      const safeTs = isNaN(ts) ? Date.now() + 3600000 : ts;
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Manila',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date(safeTs));
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        const hr = map.hour === '24' ? '00' : map.hour;
+        return {
+          date: `${map.year}-${map.month}-${map.day}`,
+          time: `${hr}:${map.minute}`
+        };
+      } catch (e) {
+        return { date: '2026-12-21', time: '20:00' };
+      }
+    }
+
+    function padZero(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+    }
+
+    // ==================== WEB AUDIO API SYNTHESIZER ====================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.15) {
+      if (config.muted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+      gain.gain.setValueAtTime(volume, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playPopSound() {
+      if (config.muted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      // Punchy confetti cannon pop
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.18);
+
+      gain.gain.setValueAtTime(0.35, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+    }
+
+    // Synthesized snare drumroll that builds suspense during the 30-second countdown
+    let snareNoiseBuffer = null;
+
+    function getSnareNoiseBuffer(ctx) {
+      if (!snareNoiseBuffer) {
+        const bufferSize = Math.floor(ctx.sampleRate * 0.08);
+        snareNoiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = snareNoiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      return snareNoiseBuffer;
+    }
+
+    function playSnareHit(volume = 0.16) {
+      if (config.muted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      // Crisp snare wire noise burst
+      const noise = ctx.createBufferSource();
+      noise.buffer = getSnareNoiseBuffer(ctx);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      filter.Q.value = 0.9;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(volume, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + 0.08);
+
+      // Subtle drumhead body thump
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.exponentialRampToValueAtTime(100, now + 0.045);
+
+      oscGain.gain.setValueAtTime(volume * 0.45, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+      osc.connect(oscGain);
+      oscGain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    function startDrumroll() {
+      stopDrumroll();
+      getAudioContext();
+
+      if (usingDirectDrumroll && drumrollAudio) {
+        drumrollAudio.muted = config.muted;
+        drumrollAudio.currentTime = 0;
+        drumrollAudio.play().catch(() => {
+          // Fall back to synthesized drumroll if browser blocks or fails to play the MP3
+          startSynthesizedDrumroll();
+        });
+        return;
+      }
+
+      startSynthesizedDrumroll();
+    }
+
+    function startSynthesizedDrumroll() {
+      let step = 0;
+      drumrollInterval = setInterval(() => {
+        if (config.muted) return;
+        step++;
+        // Build volume smoothly from a soft roll to an exciting crescendo over ~30 seconds
+        const progress = Math.min(1, step / 320);
+        const vol = 0.09 + progress * 0.22;
+        playSnareHit(vol);
+      }, 75);
+    }
+
+    function stopDrumroll() {
+      if (drumrollAudio) {
+        drumrollAudio.pause();
+        drumrollAudio.currentTime = 0;
+      }
+      if (drumrollInterval) {
+        clearInterval(drumrollInterval);
+        drumrollInterval = null;
+      }
+    }
+
+    // Playful synthesized cute baby giggle using Web Audio API
+    function playBabyGiggle() {
+      if (config.muted) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const bursts = 4 + Math.floor(Math.random() * 2); // 4-5 cute "hee-hee" bursts
+      const basePitch = 780 + Math.random() * 140;
+
+      for (let i = 0; i < bursts; i++) {
+        const start = now + i * 0.14 + Math.random() * 0.02;
+        const duration = 0.10;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        const peak = basePitch + (i % 2 === 0 ? 180 : 120) + Math.random() * 60;
+        osc.frequency.setValueAtTime(basePitch * 0.85, start);
+        osc.frequency.exponentialRampToValueAtTime(peak, start + duration * 0.45);
+        osc.frequency.exponentialRampToValueAtTime(basePitch * 0.9, start + duration);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.09, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.01);
+      }
+    }
+
+    function startBabyGiggleLoop() {
+      if (giggleStarted) return;
+      giggleStarted = true;
+      getAudioContext();
+
+      if (usingDirectAudio && bgAudio && bgAudio.src) {
+        bgAudio.muted = config.muted;
+        if (!config.muted) {
+          bgAudio.play().then(() => updateAudioPillUI(true)).catch(() => {});
+        }
+      } else {
+        startFallbackGiggleLoop();
+      }
+    }
+
+    function playRevealFanfare() {
+      if (config.muted) return;
+      playPopSound();
+      // Joyful major arpeggio chime
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        setTimeout(() => {
+          playTone(freq, 0.55, 'triangle', 0.18);
+        }, i * 110);
+      });
+    }
+
+    // ==================== CONFETTI CANNON (HTML5 CANVAS) ====================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function getPalette() {
+      if (config.targetGender === 'BOY') {
+        return ['#0284c7', '#38bdf8', '#7dd3fc', '#0ea5e9', '#facc15', '#ffffff'];
+      }
+      return ['#ec4899', '#f472b6', '#fbcfe8', '#e11d48', '#facc15', '#ffffff'];
+    }
+
+    function createCannonBurst(originX, originY, angleDeg, count) {
+      const colors = getPalette();
+      const angleRad = (angleDeg * Math.PI) / 180;
+
+      for (let i = 0; i < count; i++) {
+        const spread = (Math.random() - 0.5) * 0.9; // cone spread
+        const speed = 10 + Math.random() * 14;
+        const size = 6 + Math.random() * 8;
+
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angleRad + spread) * speed,
+          vy: Math.sin(angleRad + spread) * speed,
+          size: size,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.25 + Math.random() * 0.12,
+          drag: 0.985,
+          opacity: 1,
+          shape: Math.random() > 0.35 ? 'rect' : 'circle'
+        });
+      }
+    }
+
+    function fireConfettiBurst() {
+      playPopSound();
+      // Left bottom cannon aiming up-right
+      createCannonBurst(0, canvas.height, -60, 85);
+      // Right bottom cannon aiming up-left
+      createCannonBurst(canvas.width, canvas.height, -120, 85);
+
+      if (!animationId) {
+        updateConfetti();
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= p.drag;
+        p.rotation += p.rotationSpeed;
+
+        // Fade out gently near bottom or after falling far
+        if (p.y > canvas.height * 0.85) {
+          p.opacity -= 0.015;
+        }
+
+        if (p.opacity <= 0 || p.y > canvas.height + 40) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        animationId = requestAnimationFrame(updateConfetti);
+      } else {
+        animationId = null;
+      }
+    }
+
+    // ==================== SCREEN & VOTE FLOW ====================
+    function showScreen(targetScreen) {
+      [screenWelcome, screenVote, screenWait, screenCountdown, screenSuspense, screenReveal].forEach(s => {
+        if (s) s.classList.add('hidden-screen');
+      });
+      if (targetScreen) targetScreen.classList.remove('hidden-screen');
+    }
+
+    function renderGenderToysBackground(isBoy) {
+      if (!genderToysBg) return;
+
+      const boyToys = [
+        // Cartoon Toy Car
+        `<svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 90 55" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 34L22 14C24 10 28 8 33 8H57C62 8 66 10 68 14L78 34H12Z" fill="#38BDF8"/><rect x="8" y="28" width="74" height="16" rx="7" fill="#0284C7"/><circle cx="25" cy="44" r="9" fill="#1E293B"/><circle cx="25" cy="44" r="4" fill="#E2E8F0"/><circle cx="65" cy="44" r="9" fill="#1E293B"/><circle cx="65" cy="44" r="4" fill="#E2E8F0"/><rect x="27" y="13" width="16" height="11" rx="3" fill="#E0F2FE"/><rect x="47" y="13" width="16" height="11" rx="3" fill="#E0F2FE"/></svg>`,
+        // Cartoon Bicycle
+        `<svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 96 60" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="40" r="14" stroke="#0284C7" stroke-width="5" fill="#E0F2FE"/><circle cx="74" cy="40" r="14" stroke="#0284C7" stroke-width="5" fill="#E0F2FE"/><path d="M22 40L40 20H62L74 40M40 20L46 40H22M62 20L58 10H68" stroke="#0EA5E9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18H44" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></svg>`,
+        // Cartoon Rocket
+        `<svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 70 95" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M35 6C20 22 18 44 18 66H52C52 44 50 22 35 6Z" fill="#0EA5E9"/><path d="M18 52L6 68H18V52ZM52 52L64 68H52V52Z" fill="#FACC15"/><circle cx="35" cy="36" r="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/><path d="M27 68L35 88L43 68H27Z" fill="#FB923C"/></svg>`,
+        // Cartoon Soccer Ball
+        `<svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="35" cy="35" r="28" fill="#FFFFFF" stroke="#0284C7" stroke-width="4"/><polygon points="35,20 47,29 42,43 28,43 23,29" fill="#1E293B"/></svg>`
+      ];
+
+      const girlToys = [
+        // Cartoon Princess Crown
+        `<svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 90 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 46L18 16L36 32L45 10L54 32L72 16L78 46H12Z" fill="#FACC15" stroke="#EC4899" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="46" width="66" height="8" rx="4" fill="#F472B6"/><circle cx="45" cy="10" r="4" fill="#F472B6"/><circle cx="18" cy="16" r="3.5" fill="#F472B6"/><circle cx="72" cy="16" r="3.5" fill="#F472B6"/></svg>`,
+        // Cartoon Ribbon Bow
+        `<svg class="w-16 sm:w-20 h-auto drop-shadow-md" viewBox="0 0 90 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M45 30C30 8 8 10 10 30C12 50 32 50 45 30Z" fill="#F472B6"/><path d="M45 30C60 8 82 10 80 30C78 50 58 50 45 30Z" fill="#F472B6"/><circle cx="45" cy="30" r="10" fill="#EC4899"/></svg>`,
+        // Cartoon Cupcake / Tea Party
+        `<svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 70 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 44L22 70H48L54 44H16Z" fill="#FBCFE8" stroke="#EC4899" stroke-width="3"/><path d="M14 44C14 28 24 22 35 22C46 22 56 28 56 44H14Z" fill="#F472B6"/><circle cx="35" cy="16" r="6" fill="#E11D48"/></svg>`,
+        // Cartoon Flower
+        `<svg class="w-14 sm:w-16 h-auto drop-shadow-md" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="35" cy="16" r="11" fill="#F472B6"/><circle cx="35" cy="54" r="11" fill="#F472B6"/><circle cx="16" cy="35" r="11" fill="#F472B6"/><circle cx="54" cy="35" r="11" fill="#F472B6"/><circle cx="35" cy="35" r="11" fill="#FACC15"/></svg>`
+      ];
+
+      const pool = isBoy ? boyToys : girlToys;
+      const positions = ['5%', '16%', '28%', '42%', '56%', '68%', '80%', '90%'];
+
+      genderToysBg.innerHTML = positions.map((left, idx) => {
+        const svg = pool[idx % pool.length];
+        const animClass = `cartoon-float-up-${(idx % 8) + 1}`;
+        return `<div class="absolute bottom-0 ${animClass}" style="left:${left}">${svg}</div>`;
+      }).join('');
+
+      genderToysBg.classList.remove('hidden');
+    }
+
+    function clearGenderToysBackground() {
+      if (genderToysBg) {
+        genderToysBg.classList.add('hidden');
+        genderToysBg.innerHTML = '';
+      }
+    }
+
+    function goToVoteScreen() {
+      getAudioContext();
+      startBabyGiggleLoop();
+      playTone(523.25, 0.12, 'sine', 0.1);
+      showScreen(screenVote);
+    }
+
+    function stopPhClock() {
+      if (phClockInterval) {
+        clearInterval(phClockInterval);
+        phClockInterval = null;
+      }
+    }
+
+    function saveVote(guess, voterName) {
+      currentGuess = guess;
+      const cleanName = (voterName || '').trim() || 'Guest';
+      currentVoterName = cleanName;
+
+      // Update or add this voter in the local list
+      const existingIndex = votesList.findIndex(v => v.name.toLowerCase() === cleanName.toLowerCase());
+      if (existingIndex >= 0) {
+        votesList[existingIndex].team = guess;
+      } else {
+        votesList.push({ id: Date.now().toString(), name: cleanName, team: guess });
+      }
+
+      try {
+        localStorage.setItem('genderRevealVote', guess);
+        localStorage.setItem('genderRevealVoterName', cleanName);
+        localStorage.setItem('genderRevealVotesList', JSON.stringify(votesList));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      renderVotesBoard();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderVotesBoard() {
+      const boyVotes = votesList.filter(v => v.team === 'BOY');
+      const girlVotes = votesList.filter(v => v.team === 'GIRL');
+
+      if (totalVotesCount) totalVotesCount.textContent = votesList.length;
+      if (boyVotesCount) boyVotesCount.textContent = boyVotes.length;
+      if (girlVotesCount) girlVotesCount.textContent = girlVotes.length;
+
+      if (boyVotersList) {
+        boyVotersList.innerHTML = boyVotes.length
+          ? boyVotes.map(v => `<span class="px-2.5 py-1 rounded-full bg-white text-sky-700 text-xs font-semibold shadow-sm border border-sky-100">${escapeHtml(v.name)}</span>`).join('')
+          : '<span class="text-xs text-sky-400 italic">No votes yet</span>';
+      }
+
+      if (girlVotersList) {
+        girlVotersList.innerHTML = girlVotes.length
+          ? girlVotes.map(v => `<span class="px-2.5 py-1 rounded-full bg-white text-pink-700 text-xs font-semibold shadow-sm border border-pink-100">${escapeHtml(v.name)}</span>`).join('')
+          : '<span class="text-xs text-pink-400 italic">No votes yet</span>';
+      }
+    }
+
+    function startRevealSequence(guess) {
+      const enteredName = (guestNameInput ? guestNameInput.value : currentVoterName || '').trim();
+
+      if (!enteredName) {
+        if (nameErrorMsg) nameErrorMsg.classList.remove('hidden');
+        if (guestNameInput) {
+          guestNameInput.classList.remove('border-slate-200/80', 'input-shake');
+          guestNameInput.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+          void guestNameInput.offsetWidth; // trigger reflow to restart shake
+          guestNameInput.classList.add('input-shake');
+          guestNameInput.focus();
+        }
+        playTone(260, 0.15, 'sawtooth', 0.08);
+        return;
+      }
+
+      if (nameErrorMsg) nameErrorMsg.classList.add('hidden');
+      if (guestNameInput) {
+        guestNameInput.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200', 'input-shake');
+        guestNameInput.classList.add('border-slate-200/80');
+      }
+
+      saveVote(guess, enteredName);
+      getAudioContext(); // Unlock audio on user tap
+      playTone(523.25, 0.15, 'sine', 0.12);
+
+      // If locked by PH schedule, show the synchronized waiting room
+      if (isRevealLocked()) {
+        showWaitingScreen();
+        return;
+      }
+
+      launchDramaticCountdown();
+    }
+
+    function showWaitingScreen() {
+      stopPhClock();
+      if (countdownTimer) clearTimeout(countdownTimer);
+
+      const targetTs = getTargetTimestamp();
+      waitTargetDisplay.textContent = formatPHDateTime(targetTs);
+
+      const safeDisplayName = escapeHtml(currentVoterName || 'You');
+      if (currentGuess === 'BOY') {
+        waitVoteLabel.innerHTML = `<span class="font-semibold text-slate-800">${safeDisplayName}</span> voted for <span class="font-bold text-sky-600">Team Boy 💙</span>`;
+      } else {
+        waitVoteLabel.innerHTML = `<span class="font-semibold text-slate-800">${safeDisplayName}</span> voted for <span class="font-bold text-pink-600">Team Girl 💖</span>`;
+      }
+
+      renderVotesBoard();
+      showScreen(screenWait);
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = getTargetTimestamp() - now;
+        waitCurrentPh.textContent = 'Current PH Time: ' + formatPHClock(now);
+
+        if (diff <= 0) {
+          stopPhClock();
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          launchDramaticCountdown();
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = padZero(days);
+        cdHours.textContent = padZero(hours);
+        cdMinutes.textContent = padZero(minutes);
+        cdSeconds.textContent = padZero(seconds);
+      };
+
+      tick();
+      phClockInterval = setInterval(tick, 1000);
+    }
+
+    function changeVote() {
+      stopPhClock();
+      showScreen(screenVote);
+    }
+
+    function launchDramaticCountdown() {
+      stopPhClock();
+      if (countdownTimer) clearTimeout(countdownTimer);
+      isCountdownActive = true;
+      stopFallbackGiggleLoop();
+      if (bgAudio) {
+        bgAudio.pause();
+        bgAudio.currentTime = 0;
+        updateAudioPillUI(false);
+      }
+
+      const guess = currentGuess || 'BOY';
+      if (guess === 'BOY') {
+        guessBanner.innerHTML = 'You guessed <span class="text-sky-600 font-bold">Team Boy 💙</span>! Get ready...';
+      } else {
+        guessBanner.innerHTML = 'You guessed <span class="text-pink-600 font-bold">Team Girl 💖</span>! Get ready...';
+      }
+
+      showScreen(screenCountdown);
+      startDrumroll();
+
+      let count = 30;
+      const runTick = () => {
+        if (count > 0) {
+          countdownNumber.textContent = count;
+          countdownNumber.classList.remove('countdown-animate');
+          void countdownNumber.offsetWidth; // trigger reflow for restart
+          countdownNumber.classList.add('countdown-animate');
+
+          // Emphasize the final 5 seconds with ascending chime ticks
+          if (count <= 5) {
+            const freq = 440 + (5 - count) * 65;
+            playTone(freq, 0.25, 'sine', 0.16);
+          }
+
+          count--;
+          countdownTimer = setTimeout(runTick, 1000);
+        } else {
+          startSuspenseSequence();
+        }
+      };
+
+      runTick();
+    }
+
+    function startSuspenseSequence() {
+      if (suspenseBoy) {
+        suspenseBoy.classList.remove('opacity-0', 'scale-90');
+      }
+      if (suspenseGirl) {
+        suspenseGirl.classList.add('opacity-0', 'scale-90');
+      }
+      showScreen(screenSuspense);
+      playTone(440, 0.3, 'triangle', 0.14);
+
+      // Pause 2 seconds on "Is it a Boy..."
+      countdownTimer = setTimeout(() => {
+        if (suspenseGirl) {
+          suspenseGirl.classList.remove('opacity-0', 'scale-90');
+          suspenseGirl.classList.add('opacity-100', 'scale-100');
+        }
+        playTone(554.37, 0.35, 'triangle', 0.16);
+
+        // Pause 5 seconds on "...or a Girl?" before the big reveal
+        countdownTimer = setTimeout(() => {
+          stopDrumroll();
+          showReveal();
+        }, 5000);
+      }, 2000);
+    }
+
+    function showReveal() {
+      stopDrumroll();
+      isCountdownActive = false;
+      const isBoy = config.targetGender === 'BOY';
+      const guessedCorrectly = currentGuess === config.targetGender;
+
+      // Update page background theme & moving gender toys
+      document.body.classList.remove('revealed-boy', 'revealed-girl');
+      document.body.classList.add(isBoy ? 'revealed-boy' : 'revealed-girl');
+      renderGenderToysBackground(isBoy);
+
+      // Style reveal headline & accents
+      if (isBoy) {
+        revealBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4 shadow-sm bg-sky-100 text-sky-700';
+        revealHeadline.textContent = "It's a BOY! 💙";
+        revealHeadline.className = 'font-display text-5xl sm:text-7xl font-bold leading-tight mb-2 drop-shadow-sm text-sky-600';
+        confettiMoreBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-600';
+      } else {
+        revealBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4 shadow-sm bg-pink-100 text-pink-700';
+        revealHeadline.textContent = "It's a GIRL! 💖";
+        revealHeadline.className = 'font-display text-5xl sm:text-7xl font-bold leading-tight mb-2 drop-shadow-sm text-pink-500';
+        confettiMoreBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center gap-2 bg-pink-500 hover:bg-pink-600';
+      }
+
+      if (config.babyName && config.babyName.trim().length > 0) {
+        revealBabyName.textContent = config.babyName.trim();
+        revealBabyName.classList.remove('hidden');
+      } else {
+        revealBabyName.classList.add('hidden');
+      }
+
+      revealCustomMessage.textContent = config.customMessage || "We can't wait to meet our little bundle of joy!";
+
+      if (!currentGuess) {
+        guessResult.textContent = 'Welcome to the celebration! 🎉';
+        guessResult.className = 'inline-block px-5 py-3 rounded-2xl text-sm sm:text-base font-semibold mb-8 shadow-sm bg-indigo-100 text-indigo-700';
+      } else if (guessedCorrectly) {
+        guessResult.textContent = 'You guessed right! 🎉';
+        guessResult.className = 'inline-block px-5 py-3 rounded-2xl text-sm sm:text-base font-semibold mb-8 shadow-sm bg-emerald-100 text-emerald-700';
+      } else {
+        guessResult.textContent = 'Plot twist! Better luck next time! 😄';
+        guessResult.className = 'inline-block px-5 py-3 rounded-2xl text-sm sm:text-base font-semibold mb-8 shadow-sm bg-amber-100 text-amber-700';
+      }
+
+      showScreen(screenReveal);
+      playRevealFanfare();
+
+      // Fire double celebratory confetti bursts
+      fireConfettiBurst();
+      setTimeout(fireConfettiBurst, 450);
+    }
+
+    function resetToVote() {
+      stopPhClock();
+      stopDrumroll();
+      isCountdownActive = false;
+      if (countdownTimer) clearTimeout(countdownTimer);
+      document.body.classList.remove('revealed-boy', 'revealed-girl');
+      clearGenderToysBackground();
+      showScreen(screenVote);
+    }
+
+    // ==================== MUTE TOGGLE ====================
+    function updateMuteIcon() {
+      if (config.muted) {
+        iconSoundOn.classList.add('hidden');
+        iconSoundOff.classList.remove('hidden');
+        if (bgAudio) bgAudio.muted = true;
+        if (drumrollAudio) drumrollAudio.muted = true;
+      } else {
+        iconSoundOn.classList.remove('hidden');
+        iconSoundOff.classList.add('hidden');
+        if (bgAudio) {
+          bgAudio.muted = false;
+          if (!isCountdownActive && giggleStarted && usingDirectAudio && bgAudio.paused && bgAudio.src) {
+            bgAudio.play().then(() => updateAudioPillUI(true)).catch(() => {});
+          }
+        }
+        if (drumrollAudio) {
+          drumrollAudio.muted = false;
+        }
+      }
+      if (settingsMuteToggle) settingsMuteToggle.checked = config.muted;
+    }
+
+    muteBtn.addEventListener('click', () => {
+      config.muted = !config.muted;
+      updateMuteIcon();
+      saveConfig();
+    });
+
+    // ==================== HOST SETTINGS MODAL ====================
+    function updateScheduleInputsVisibility() {
+      if (scheduleToggle.checked) {
+        scheduleInputs.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        scheduleInputs.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function updateSettingsUI() {
+      if (config.targetGender === 'BOY') {
+        setBoyBtn.className = 'py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2 bg-sky-500 border-sky-600 text-white shadow-sm';
+        setGirlBtn.className = 'py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2 bg-slate-50 border-slate-200 text-slate-600 hover:bg-pink-50';
+      } else {
+        setGirlBtn.className = 'py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2 bg-pink-500 border-pink-600 text-white shadow-sm';
+        setBoyBtn.className = 'py-2.5 rounded-xl font-bold border-2 transition cursor-pointer flex items-center justify-center gap-2 bg-slate-50 border-slate-200 text-slate-600 hover:bg-sky-50';
+      }
+      babyNameInput.value = config.babyName || '';
+      customMessageInput.value = config.customMessage || '';
+      scheduleToggle.checked = !!config.scheduleEnabled;
+      const { date, time } = extractPHDateAndTimeInputs(config.revealTimePH);
+      scheduleDateInput.value = date;
+      scheduleTimeInput.value = time;
+      settingsMuteToggle.checked = !!config.muted;
+      updateScheduleInputsVisibility();
+    }
+
+    scheduleToggle.addEventListener('change', updateScheduleInputsVisibility);
+
+    function setTargetGender(gender) {
+      config.targetGender = gender;
+      updateSettingsUI();
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem('genderRevealConfig', JSON.stringify(config));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function applyModalFieldsToConfig() {
+      config.babyName = babyNameInput.value.trim();
+      config.customMessage = customMessageInput.value.trim() || "We can't wait to meet our little bundle of joy!";
+      config.scheduleEnabled = scheduleToggle.checked;
+      config.muted = settingsMuteToggle.checked;
+
+      if (scheduleDateInput.value && scheduleTimeInput.value) {
+        config.revealTimePH = `${scheduleDateInput.value}T${scheduleTimeInput.value}:00+08:00`;
+      }
+
+      updateMuteIcon();
+      saveConfig();
+    }
+
+    settingsBtn.addEventListener('click', () => {
+      updateSettingsUI();
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    function closeModal() {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+
+    closeSettingsBtn.addEventListener('click', closeModal);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeModal();
+    });
+
+    saveSettingsBtn.addEventListener('click', () => {
+      applyModalFieldsToConfig();
+      closeModal();
+
+      // If currently on waiting screen, refresh countdown with new settings
+      if (!screenWait.classList.contains('hidden-screen')) {
+        if (isRevealLocked()) {
+          showWaitingScreen();
+        } else {
+          launchDramaticCountdown();
+        }
+      }
+    });
+
+    previewRevealBtn.addEventListener('click', () => {
+      applyModalFieldsToConfig();
+      closeModal();
+      getAudioContext();
+      launchDramaticCountdown();
+    });
+
+    // ==================== INITIALIZATION ====================
+    // Unlock cute baby giggle background sound on first user interaction
+    document.addEventListener('pointerdown', () => {
+      if (!giggleStarted) startBabyGiggleLoop();
+    }, { once: true });
+
+    updateMuteIcon();
+    if (guestNameInput) {
+      if (currentVoterName) {
+        guestNameInput.value = currentVoterName;
+      }
+      guestNameInput.addEventListener('input', () => {
+        if (guestNameInput.value.trim().length > 0) {
+          if (nameErrorMsg) nameErrorMsg.classList.add('hidden');
+          guestNameInput.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+          guestNameInput.classList.add('border-slate-200/80');
+        }
+      });
+    }
+    renderVotesBoard();
+
+    // If guest already voted and the scheduled PH reveal is still locked, resume their waiting screen
+    if (currentGuess && isRevealLocked()) {
+      showWaitingScreen();
+    }
+  </script>
+</body>
+</html>
